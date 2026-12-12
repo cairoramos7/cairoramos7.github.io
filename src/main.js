@@ -18,6 +18,7 @@ function configureMotion() {
     gsap.from('.hero h1, .hero .who, .hero .actions, .hero .code', {
       y: 20, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', clearProps: 'all'
     });
+    gsap.from('.intro h2, .intro-copy', { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.intro', start: 'top 75%', once: true } });
     document.querySelectorAll('.project-visual').forEach((visual) => {
       gsap.from(visual, {
         y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all',
@@ -52,7 +53,13 @@ configureMotion();
 motion.addEventListener('change', configureMotion);
 desktopPointer.addEventListener('change', configureMotion);
 
-// Load WebGL only on desktops that can enjoy the motion; the page works without it.
-if (motion.matches && desktopPointer.matches) {
+// Load WebGL when an eligible desktop is available, including after preference changes.
+let sceneStarted = false;
+function startScene() {
+  if (sceneStarted || !motion.matches || !desktopPointer.matches) return;
+  sceneStarted = true;
   import('./scene.js').then(({ createScene }) => createScene(document.querySelector('.hero-art'), motion, desktopPointer)).catch(() => {});
 }
+startScene();
+motion.addEventListener('change', startScene);
+desktopPointer.addEventListener('change', startScene);

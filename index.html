@@ -435,17 +435,25 @@ html { scroll-snap-type: none !important; }
 </header>
 
 <main id="top">
-  <header class="wrap hero" id="hero">
-    <div class="hero-art" aria-hidden="true"><div class="hero-art__fallback"></div></div>
-    <div class="hero-orbit-label" aria-hidden="true">SYSTEMS / INTERFACES / EXPERIENCES</div>
-    <div class="hero-kicker"><span class="hero-status"></span><span class="pt">DESENVOLVEDOR FULL STACK · BRASIL</span><span class="en">FULL STACK DEVELOPER · BRAZIL</span></div>
-    <h1><span class="pt">Ideias que<br><em>ganham</em><br>vida digital<span class="hero-dot">.</span></span><span class="en">Ideas brought<br><em>to life</em><br>digitally<span class="hero-dot">.</span></span></h1>
-    <div class="hero-bottom"><p class="who"><b>Cairo Ramos</b><br><span class="pt">Do banco de dados à interface.<br>Mais de 10 anos construindo para a web.</span><span class="en">From database to interface.<br>10+ years building for the web.</span></p><div class="actions"><a class="btn" href="#projects"><span class="pt">Explorar projetos</span><span class="en">Explore projects</span><span aria-hidden="true">↗</span></a><a class="hero-scroll" href="#results"><span class="pt">ROLE PARA EXPLORAR</span><span class="en">SCROLL TO EXPLORE</span> <span aria-hidden="true">↓</span></a></div></div>
-    <div class="hero-index" aria-hidden="true"><span>CAIRO RAMOS © 2026</span><span>AVAILABLE WORLDWIDE / REMOTE</span></div>
+  <header class="hero" id="hero">
+    <div class="hero-layout wrap">
+      <div class="hero-main">
+        <div class="hero-kicker"><span class="hero-status"></span><span class="pt">DESENVOLVEDOR FULL STACK · BRASIL</span><span class="en">FULL STACK DEVELOPER · BRAZIL</span></div>
+        <h1>CAIRO<br><span>RAMOS<span class="hero-dot">.</span></span></h1>
+        <div class="hero-bottom"><p class="who"><span class="pt">Transformo complexidade em<br>experiências digitais completas.</span><span class="en">Turning complexity into<br>complete digital experiences.</span></p><div class="actions"><a class="btn" href="#projects"><span class="pt">Explorar projetos</span><span class="en">Explore projects</span><span aria-hidden="true">↗</span></a></div></div>
+      </div>
+      <div class="hero-stage" aria-hidden="true"><div class="stage-top"><span>CR / DIGITAL SYSTEMS</span><span>01 — 03</span></div><div class="hero-art"><div class="hero-art__fallback"></div></div><div class="stage-labels"><span>DATA</span><span>API</span><span>INTERFACE</span></div><div class="stage-bottom"><span>COMPLEXITY, CONNECTED.</span><span>↗</span></div></div>
+      <div class="hero-index" aria-hidden="true"><span>PORTFOLIO / 2026</span><span class="pt">ROLE PARA EXPLORAR ↓</span><span class="en">SCROLL TO EXPLORE ↓</span></div>
+    </div>
   </header>
 
+  <section class="intro wrap" aria-label="Apresentação">
+    <div class="section-eyebrow"><span>01 / ABOUT</span><span>FULL STACK DEVELOPMENT</span></div>
+    <div class="intro-grid"><p class="intro-index">[ 10+ YEARS ]</p><div><h2><span class="pt">Sistemas complexos.<br><em>Experiências simples.</em></span><span class="en">Complex systems.<br><em>Simple experiences.</em></span></h2><p class="intro-copy"><span class="pt">Do banco de dados à interface, construo produtos digitais e sistemas que conectam pessoas, dados e negócios.</span><span class="en">From database to interface, I build digital products and systems that connect people, data and businesses.</span></p></div></div>
+  </section>
+
   <section class="wrap statement" id="results" aria-label="Resultados">
-    <div class="section-eyebrow"><span>01 / IMPACT</span><span class="pt">RESULTADOS EM PRODUÇÃO</span><span class="en">RESULTS IN PRODUCTION</span></div>
+    <div class="section-eyebrow"><span>02 / IMPACT</span><span class="pt">RESULTADOS EM PRODUÇÃO</span><span class="en">RESULTS IN PRODUCTION</span></div>
     <p class="reveal"><svg class="db" viewBox="0 0 96 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path pathLength="1" d="M8 24C8 14 28 8 48 8s40 6 40 16-18 16-40 16S8 34 8 24Z"/>
         <path pathLength="1" d="M8 24v72M88 24v72"/>
@@ -474,14 +482,14 @@ html { scroll-snap-type: none !important; }
 
   <section class="wrap" id="projects">
     <div class="head reveal">
-      <div class="section-eyebrow"><span>02 / SELECTED WORK</span><span>2022 — 2026</span></div>
+      <div class="section-eyebrow"><span>03 / SELECTED WORK</span><span>2022 — 2026</span></div>
       <h2><span class="pt">Projetos<span class="accent-dot">.</span></span><span class="en">Selected work<span class="accent-dot">.</span></span></h2>
       <p class="pt">Código aberto, demos no ar e sistemas em produção.</p>
       <p class="en">Open source, live demos and production systems.</p>
     </div>
     <div class="bento">
       <article class="tile t-hues reveal">
-        <div class="project-visual visual-hues" aria-hidden="true"><div class="hues-disc"></div><span>EXTRACT / COLOR</span></div>
+        <div class="project-visual visual-hues" aria-hidden="true"><div class="hues-app"><div class="visual-bar"><span>image-hues</span><span>↗</span></div><div class="hues-disc"></div><div class="palette"><i></i><i></i><i></i><i></i><i></i></div><small>IMAGE → COLOR PALETTE</small></div></div>
         <div class="project-copy">
           <div class="badge"><span class="pt">Demo no ar</span><span class="en">Live demo</span></div>
           <h3>image-hues</h3>
@@ -496,7 +504,7 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-videira reveal">
-        <div class="project-visual visual-videira" aria-hidden="true"><span>CONTENT<br>→ PEOPLE</span><i>01 / WEB</i></div>
+        <div class="project-visual visual-videira" aria-hidden="true"><div class="videira-frame"><small>CONTENT / WEB</small><b>Uma mensagem.<br>Muitas conexões<span>✳</span></b><div>CMS <span>→</span> NEXT.JS <span>→</span> WEB</div></div></div>
         <div class="project-copy">
           <div class="badge"><span class="pt">No ar</span><span class="en">Live</span></div>
           <h3>Igreja Videira</h3>
@@ -509,7 +517,7 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-nexhub reveal">
-        <div class="project-visual visual-nexhub" aria-hidden="true"><div class="nexhub-grid"><i>CONTENT</i><i>API</i><i>MEDIA</i><i>→</i></div><span>ONE SYSTEM / MANY CHANNELS</span></div>
+        <div class="project-visual visual-nexhub" aria-hidden="true"><div class="nexhub-flow"><div><small>01 / INPUT</small><b>Content</b><b>Media</b></div><span>→</span><div class="flow-core"><small>02 / PLATFORM</small><b>Nexhub</b><i>HEADLESS CMS</i></div><span>→</span><div><small>03 / OUTPUT</small><b>API</b><b>Web</b></div></div></div>
         <div class="project-copy">
           <div class="badge quiet"><span class="pt">Código privado</span><span class="en">Private code</span></div>
           <h3>Nexhub</h3>
@@ -531,7 +539,7 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-md reveal">
-        <div class="project-visual visual-md" aria-hidden="true"><b>md</b><span>→</span><b>pdf</b></div>
+        <div class="project-visual visual-md" aria-hidden="true"><div class="document-stack"><div class="document-back"><span>MARKDOWN</span><b># Hello</b><i>–– ––– ––––</i><i>––– ––––– ––</i></div><div class="document-front"><span>PDF DOCUMENT</span><b>Aa</b><i>––––––––––––</i><i>–––––––––</i><i>–––––––––––</i></div></div></div>
         <div class="project-copy">
           <div class="badge quiet"><span class="pt">Código aberto</span><span class="en">Open source</span></div>
           <h3>md2pdf</h3>
@@ -555,7 +563,7 @@ html { scroll-snap-type: none !important; }
   </section>
 
   <section class="wrap" id="experience">
-    <div class="head reveal"><div class="section-eyebrow"><span>03 / EXPERIENCE</span><span>2016 — NOW</span></div><h2><span class="pt">Trajetória</span><span class="en">Experience</span></h2></div>
+    <div class="head reveal"><div class="section-eyebrow"><span>04 / EXPERIENCE</span><span>2016 — NOW</span></div><h2><span class="pt">Trajetória</span><span class="en">Experience</span></h2></div>
     <div class="timeline">
       <article class="role reveal">
         <div class="when">09/2026 – <span class="pt">atual</span><span class="en">now</span></div>
@@ -585,7 +593,7 @@ html { scroll-snap-type: none !important; }
   </section>
 
   <section class="wrap" id="stack">
-    <div class="head reveal"><div class="section-eyebrow"><span>04 / TOOLKIT</span><span>THE BUILDING BLOCKS</span></div><h2>Stack<span class="accent-dot">.</span></h2></div>
+    <div class="head reveal"><div class="section-eyebrow"><span>05 / TOOLKIT</span><span>THE BUILDING BLOCKS</span></div><h2>Stack<span class="accent-dot">.</span></h2></div>
     <div class="stack-grid">
       <article class="stack-card">
         <h3>Front-end</h3>
@@ -635,7 +643,7 @@ html { scroll-snap-type: none !important; }
   </section>
 
   <section class="wrap contact" id="contact">
-    <div class="section-eyebrow"><span>05 / CONTACT</span><span class="pt">PRÓXIMO PASSO ↗</span><span class="en">NEXT STEP ↗</span></div>
+    <div class="section-eyebrow"><span>06 / CONTACT</span><span class="pt">PRÓXIMO PASSO ↗</span><span class="en">NEXT STEP ↗</span></div>
     <h2 class="reveal"><span class="pt">Vamos conversar</span><span class="en">Let's talk</span></h2>
     <p class="reveal pt">Aberto a oportunidades remotas, no Brasil e fora dele.</p>
     <p class="reveal en">Open to remote opportunities, in Brazil and abroad.</p>
@@ -702,6 +710,7 @@ html { scroll-snap-type: none !important; }
     var open = bar.classList.toggle('open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && bar.classList.contains('open')) { bar.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } });
   var snapTimer = null;
   document.querySelectorAll('.bar__links a').forEach(function (a) {
     a.addEventListener('click', function (ev) {
@@ -738,38 +747,6 @@ html { scroll-snap-type: none !important; }
       if (el) { spy.observe(el); }
     });
   }
-
-  /* statements light up word by word as they cross the screen */
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var stmts = [];
-  if (!reduceMotion) {
-    document.querySelectorAll('.statement p > span').forEach(function (sp) {
-      var words = sp.textContent.trim().split(/\s+/);
-      sp.textContent = '';
-      var list = words.map(function (w, i) {
-        var el = document.createElement('span');
-        el.className = 'w';
-        el.textContent = w + (i < words.length - 1 ? ' ' : '');
-        sp.appendChild(el);
-        return el;
-      });
-      stmts.push({ host: sp, words: list });
-    });
-    var update = function () {
-      var vh = window.innerHeight;
-      stmts.forEach(function (st) {
-        if (!st.host.offsetParent) { return; }
-        var r = st.host.getBoundingClientRect();
-        var p = Math.min(Math.max((vh * 0.85 - r.top) / (vh * 0.5), 0), 1);
-        var n = Math.round(p * st.words.length);
-        st.words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
-      });
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
 
   /* scroll life */
   var root2 = document.documentElement;
