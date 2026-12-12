@@ -436,25 +436,16 @@ html { scroll-snap-type: none !important; }
 
 <main id="top">
   <header class="wrap hero" id="hero">
-    <div class="hero-art" aria-hidden="true"></div>
-    <div class="hero-kicker"><span>PORTFOLIO / 2026</span><span class="hero-kicker__line"></span><span class="pt">DESENVOLVIMENTO FULL STACK</span><span class="en">FULL STACK DEVELOPMENT</span></div>
-    <h1>
-      <span class="pt">Do banco de dados à interface</span>
-      <span class="en">From the database to the interface</span>
-    </h1>
-    <p class="who"><b>Cairo Ramos</b> · <span class="pt">Desenvolvedor Full Stack</span><span class="en">Full Stack Developer</span></p>
-    <div class="actions">
-      <a class="btn" href="#projects"><span class="pt">Ver projetos</span><span class="en">See projects</span></a>
-      <a class="more" href="mailto:cairoramos7@gmail.com"><span class="pt">Falar por email</span><span class="en">Send an email</span></a>
-    </div>
-    <div class="hero-index" aria-hidden="true"><span>01 — 04</span><span>SCROLL TO EXPLORE ↓</span></div>
-    <div class="code" role="img" aria-label="An API-style profile: name Cairo Ramos, Full Stack Developer, 10+ years of experience, Node.js, NestJS, React and Next.js, in Goiás, Brazil, remote">
-      <div class="code__bar"><span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>GET /profile</span><span class="code__ok">200 OK</span></div>
-      <pre aria-hidden="true"><span class="ln p" style="--i:0">{</span><span class="ln" style="--i:1">  <span class="k">"name"</span><span class="p">:</span> <span class="s">"Cairo Ramos"</span><span class="p">,</span></span><span class="ln" style="--i:2">  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Full Stack Developer"</span><span class="p">,</span></span><span class="ln" style="--i:3">  <span class="k">"experience"</span><span class="p">:</span> <span class="s">"10+ years"</span><span class="p">,</span></span><span class="ln" style="--i:4">  <span class="k">"stack"</span><span class="p">:</span> <span class="p">[</span><span class="s">"Node.js"</span><span class="p">,</span> <span class="s">"NestJS"</span><span class="p">,</span></span><span class="ln" style="--i:5">            <span class="s">"React"</span><span class="p">,</span> <span class="s">"Next.js"</span><span class="p">],</span></span><span class="ln" style="--i:6">  <span class="k">"location"</span><span class="p">:</span> <span class="s">"Goiás, Brazil"</span><span class="p">,</span></span><span class="ln" style="--i:7">  <span class="k">"remote"</span><span class="p">:</span> <span class="s">true</span></span><span class="ln p" style="--i:8">}</span></pre>
-    </div>
+    <div class="hero-art" aria-hidden="true"><div class="hero-art__fallback"></div></div>
+    <div class="hero-orbit-label" aria-hidden="true">SYSTEMS / INTERFACES / EXPERIENCES</div>
+    <div class="hero-kicker"><span class="hero-status"></span><span class="pt">DESENVOLVEDOR FULL STACK · BRASIL</span><span class="en">FULL STACK DEVELOPER · BRAZIL</span></div>
+    <h1><span class="pt">Ideias que<br><em>ganham</em><br>vida digital<span class="hero-dot">.</span></span><span class="en">Ideas brought<br><em>to life</em><br>digitally<span class="hero-dot">.</span></span></h1>
+    <div class="hero-bottom"><p class="who"><b>Cairo Ramos</b><br><span class="pt">Do banco de dados à interface.<br>Mais de 10 anos construindo para a web.</span><span class="en">From database to interface.<br>10+ years building for the web.</span></p><div class="actions"><a class="btn" href="#projects"><span class="pt">Explorar projetos</span><span class="en">Explore projects</span><span aria-hidden="true">↗</span></a><a class="hero-scroll" href="#results"><span class="pt">ROLE PARA EXPLORAR</span><span class="en">SCROLL TO EXPLORE</span> <span aria-hidden="true">↓</span></a></div></div>
+    <div class="hero-index" aria-hidden="true"><span>CAIRO RAMOS © 2026</span><span>AVAILABLE WORLDWIDE / REMOTE</span></div>
   </header>
 
-  <section class="wrap statement" aria-label="Resultados">
+  <section class="wrap statement" id="results" aria-label="Resultados">
+    <div class="section-eyebrow"><span>01 / IMPACT</span><span class="pt">RESULTADOS EM PRODUÇÃO</span><span class="en">RESULTS IN PRODUCTION</span></div>
     <p class="reveal"><svg class="db" viewBox="0 0 96 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path pathLength="1" d="M8 24C8 14 28 8 48 8s40 6 40 16-18 16-40 16S8 34 8 24Z"/>
         <path pathLength="1" d="M8 24v72M88 24v72"/>
@@ -483,13 +474,15 @@ html { scroll-snap-type: none !important; }
 
   <section class="wrap" id="projects">
     <div class="head reveal">
-      <h2><span class="pt">Projetos</span><span class="en">Projects</span></h2>
+      <div class="section-eyebrow"><span>02 / SELECTED WORK</span><span>2022 — 2026</span></div>
+      <h2><span class="pt">Projetos<span class="accent-dot">.</span></span><span class="en">Selected work<span class="accent-dot">.</span></span></h2>
       <p class="pt">Código aberto, demos no ar e sistemas em produção.</p>
       <p class="en">Open source, live demos and production systems.</p>
     </div>
     <div class="bento">
       <article class="tile t-hues reveal">
-        <div>
+        <div class="project-visual visual-hues" aria-hidden="true"><div class="hues-disc"></div><span>EXTRACT / COLOR</span></div>
+        <div class="project-copy">
           <div class="badge"><span class="pt">Demo no ar</span><span class="en">Live demo</span></div>
           <h3>image-hues</h3>
           <p class="desc pt">Biblioteca que extrai cores dominantes e cores de contraste de imagens raster e SVG.</p>
@@ -503,7 +496,8 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-videira reveal">
-        <div>
+        <div class="project-visual visual-videira" aria-hidden="true"><span>CONTENT<br>→ PEOPLE</span><i>01 / WEB</i></div>
+        <div class="project-copy">
           <div class="badge"><span class="pt">No ar</span><span class="en">Live</span></div>
           <h3>Igreja Videira</h3>
           <p class="desc pt">Site em Next.js que usa o Nexhub como CMS, com webhooks verificados por HMAC e integração com a API do YouTube.</p>
@@ -515,7 +509,8 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-nexhub reveal">
-        <div>
+        <div class="project-visual visual-nexhub" aria-hidden="true"><div class="nexhub-grid"><i>CONTENT</i><i>API</i><i>MEDIA</i><i>→</i></div><span>ONE SYSTEM / MANY CHANNELS</span></div>
+        <div class="project-copy">
           <div class="badge quiet"><span class="pt">Código privado</span><span class="en">Private code</span></div>
           <h3>Nexhub</h3>
           <p class="desc pt">CMS headless multi-tenant e self-hosted, desenvolvido individualmente, com arquitetura DDD, filas assíncronas, armazenamento de mídia e painel administrativo em React. Deploy em VPS com CI/CD.</p>
@@ -525,7 +520,8 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-table reveal">
-        <div>
+        <div class="project-visual visual-table" aria-hidden="true"><div class="table-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>DATA / DISPLAY</span></div>
+        <div class="project-copy">
           <div class="badge quiet"><span class="pt">Código aberto</span><span class="en">Open source</span></div>
           <h3>react-adapt-table</h3>
           <p class="desc pt">Tabela para React com suporte a Tailwind CSS e Bootstrap.</p>
@@ -535,7 +531,8 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-md reveal">
-        <div>
+        <div class="project-visual visual-md" aria-hidden="true"><b>md</b><span>→</span><b>pdf</b></div>
+        <div class="project-copy">
           <div class="badge quiet"><span class="pt">Código aberto</span><span class="en">Open source</span></div>
           <h3>md2pdf</h3>
           <p class="desc pt">Conversor de Markdown para PDF com preview ao vivo, diagramas Mermaid, callouts do Obsidian e destaque de sintaxe.</p>
@@ -545,7 +542,8 @@ html { scroll-snap-type: none !important; }
       </article>
 
       <article class="tile t-ddd reveal">
-        <div>
+        <div class="project-visual visual-ddd" aria-hidden="true"><div class="ddd-ring">DOMAIN<br><b>↗</b></div><span>MODEL / BUILD / SHIP</span></div>
+        <div class="project-copy">
           <div class="badge quiet"><span class="pt">Código aberto</span><span class="en">Open source</span></div>
           <h3>com.node-app</h3>
           <p class="desc pt">Aplicação Node.js com Domain-Driven Design, no formato de um blog.</p>
@@ -557,7 +555,7 @@ html { scroll-snap-type: none !important; }
   </section>
 
   <section class="wrap" id="experience">
-    <div class="head reveal"><h2><span class="pt">Trajetória</span><span class="en">Experience</span></h2></div>
+    <div class="head reveal"><div class="section-eyebrow"><span>03 / EXPERIENCE</span><span>2016 — NOW</span></div><h2><span class="pt">Trajetória</span><span class="en">Experience</span></h2></div>
     <div class="timeline">
       <article class="role reveal">
         <div class="when">09/2026 – <span class="pt">atual</span><span class="en">now</span></div>
@@ -587,7 +585,7 @@ html { scroll-snap-type: none !important; }
   </section>
 
   <section class="wrap" id="stack">
-    <div class="head reveal"><h2>Stack</h2></div>
+    <div class="head reveal"><div class="section-eyebrow"><span>04 / TOOLKIT</span><span>THE BUILDING BLOCKS</span></div><h2>Stack<span class="accent-dot">.</span></h2></div>
     <div class="stack-grid">
       <article class="stack-card">
         <h3>Front-end</h3>
@@ -637,6 +635,7 @@ html { scroll-snap-type: none !important; }
   </section>
 
   <section class="wrap contact" id="contact">
+    <div class="section-eyebrow"><span>05 / CONTACT</span><span class="pt">PRÓXIMO PASSO ↗</span><span class="en">NEXT STEP ↗</span></div>
     <h2 class="reveal"><span class="pt">Vamos conversar</span><span class="en">Let's talk</span></h2>
     <p class="reveal pt">Aberto a oportunidades remotas, no Brasil e fora dele.</p>
     <p class="reveal en">Open to remote opportunities, in Brazil and abroad.</p>

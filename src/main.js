@@ -18,6 +18,12 @@ function configureMotion() {
     gsap.from('.hero h1, .hero .who, .hero .actions, .hero .code', {
       y: 20, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', clearProps: 'all'
     });
+    document.querySelectorAll('.project-visual').forEach((visual) => {
+      gsap.from(visual, {
+        y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all',
+        scrollTrigger: { trigger: visual, start: 'top 90%', once: true }
+      });
+    });
     document.querySelectorAll('.head').forEach((heading) => {
       gsap.from(heading, {
         y: 18, opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'all',
