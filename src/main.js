@@ -1,65 +1,70 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-import { createIcons, Menu, Moon, Sun } from 'lucide';
+const root = document.documentElement;
+const language = document.querySelector('#language');
+const theme = document.querySelector('#theme');
 
-createIcons({ icons: { Menu, Moon, Sun }, attrs: { width: 18, height: 18, 'stroke-width': 1.6 } });
-gsap.registerPlugin(ScrollTrigger);
+function setLanguage(lang) {
+  root.dataset.lang = lang;
+  root.lang = lang === 'en' ? 'en' : 'pt-BR';
+  language.innerHTML = lang === 'en' ? 'PT <span>↗</span>' : 'EN <span>↗</span>';
+  language.setAttribute('aria-label', lang === 'en' ? 'Mudar para português' : 'Switch to English');
+  theme.setAttribute('aria-label', lang === 'en' ? (root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme') : (root.dataset.theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'));
+}
+language.addEventListener('click', () => setLanguage(root.dataset.lang === 'pt' ? 'en' : 'pt'));
+theme.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  setLanguage(root.dataset.lang);
+});
 
+// The diagram follows the pointer within its own frame.
+const stage = document.querySelector('.hero-stage');
+const diagram = document.querySelector('.system-diagram');
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-const desktopPointer = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
-let cleanup = () => {};
+stage.addEventListener('pointermove', (event) => {
+  if (!motion.matches || event.pointerType === 'touch') return;
+  const rect = stage.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  diagram.style.setProperty('--move-x', `${x * 12}px`);
+  diagram.style.setProperty('--move-y', `${y * 10}px`);
+});
+stage.addEventListener('pointerleave', () => {
+  diagram.style.setProperty('--move-x', '0px');
+  diagram.style.setProperty('--move-y', '0px');
+});
 
-function configureMotion() {
-  cleanup();
-  if (!motion.matches) return;
-
-  const context = gsap.context(() => {
-    gsap.from('.hero h1, .hero .who, .hero .actions, .hero .code', {
-      y: 20, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', clearProps: 'all'
-    });
-    gsap.from('.intro h2, .intro-copy', { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.intro', start: 'top 75%', once: true } });
-    document.querySelectorAll('.project-visual').forEach((visual) => {
-      gsap.from(visual, {
-        y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all',
-        scrollTrigger: { trigger: visual, start: 'top 90%', once: true }
-      });
-    });
-    document.querySelectorAll('.head').forEach((heading) => {
-      gsap.from(heading, {
-        y: 18, opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'all',
-        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }
-      });
-    });
+// Reveal each part of the system as its story enters the reading area.
+const storySteps = [...document.querySelectorAll('.story-step')];
+const systemNodes = [...document.querySelectorAll('.system-node')];
+const paths = [...document.querySelectorAll('.connection-line')];
+let scrollQueued = false;
+function updateStory() {
+  scrollQueued = false;
+  const focus = window.innerHeight * 0.6;
+  const centers = storySteps.map(step => {
+    const rect = step.getBoundingClientRect();
+    return rect.top + rect.height / 2;
   });
-
-  let lenis;
-  let tick;
-  if (desktopPointer.matches) {
-    lenis = new Lenis({ duration: 1.05, smoothWheel: true, anchors: { offset: -64 } });
-    window.siteLenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    tick = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-  }
-  cleanup = () => {
-    context.revert();
-    if (tick) gsap.ticker.remove(tick);
-    if (lenis) lenis.destroy();
-    delete window.siteLenis;
-  };
+  const span = Math.max(1, centers[1] - centers[0]);
+  const progress = Math.max(0, Math.min(2, (focus - centers[0]) / span));
+  storySteps.forEach((step, index) => step.classList.toggle('is-active', Math.abs(progress - index) < 0.5));
+  systemNodes.forEach((node, index) => node.classList.toggle('is-active', Math.abs(progress - index) < 0.5));
+  paths.forEach((path, index) => path.style.setProperty('--draw', Math.max(0, Math.min(1, progress - index))));
+  stage.style.setProperty('--story-progress', progress / 2);
+  stage.dataset.scene = String(Math.round(progress));
 }
-configureMotion();
-motion.addEventListener('change', configureMotion);
-desktopPointer.addEventListener('change', configureMotion);
-
-// Load WebGL when an eligible desktop is available, including after preference changes.
-let sceneStarted = false;
-function startScene() {
-  if (sceneStarted || !motion.matches || !desktopPointer.matches) return;
-  sceneStarted = true;
-  import('./scene.js').then(({ createScene }) => createScene(document.querySelector('.hero-art'), motion, desktopPointer)).catch(() => {});
+function queueStoryUpdate() {
+  if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateStory); }
 }
-startScene();
-motion.addEventListener('change', startScene);
-desktopPointer.addEventListener('change', startScene);
+window.addEventListener('scroll', queueStoryUpdate, { passive: true });
+window.addEventListener('resize', queueStoryUpdate);
+updateStory();
+
+// The lightweight HTML illustrations remain available if WebGL or motion is disabled.
+let scenesStarted = false;
+function startScenes() {
+  if (scenesStarted || !motion.matches) return;
+  scenesStarted = true;
+  import('./scenes/controller.js').then(({ mountScenes }) => mountScenes(stage, motion)).catch(() => {});
+}
+startScenes();
+motion.addEventListener('change', startScenes);
