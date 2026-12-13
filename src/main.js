@@ -34,7 +34,7 @@ stage.addEventListener('pointerleave', () => {
 
 // Reveal each part of the system as its story enters the reading area.
 const storySteps = [...document.querySelectorAll('.story-step')];
-const systemNodes = [...document.querySelectorAll('.system-node')];
+const systemNodes = [...document.querySelectorAll('.story-visual')];
 const paths = [...document.querySelectorAll('.connection-line')];
 let scrollQueued = false;
 function updateStory() {
@@ -59,12 +59,3 @@ window.addEventListener('scroll', queueStoryUpdate, { passive: true });
 window.addEventListener('resize', queueStoryUpdate);
 updateStory();
 
-// The lightweight HTML illustrations remain available if WebGL or motion is disabled.
-let scenesStarted = false;
-function startScenes() {
-  if (scenesStarted || !motion.matches) return;
-  scenesStarted = true;
-  import('./scenes/controller.js').then(({ mountScenes }) => mountScenes(stage, motion)).catch(() => {});
-}
-startScenes();
-motion.addEventListener('change', startScenes);
