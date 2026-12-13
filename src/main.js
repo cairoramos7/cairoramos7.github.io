@@ -1,8 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
+gsap.registerPlugin(ScrollToPlugin);
 
 const root = document.documentElement;
 const language = document.querySelector('#language');
@@ -81,41 +80,93 @@ function startMorph() {
 startMorph();
 motion.addEventListener('change', startMorph);
 
-// Snap between the four story chapters with ScrollTrigger; the rest of the page scrolls freely.
+// Inside the story, each gesture jumps exactly one chapter; outside it the page scrolls freely.
 const chapters = [document.querySelector('.systems-intro'), ...storySteps];
+const ALIGNED = 4;
+let storyTween = null;
+let lastWheel = 0;
+let gestureHeld = false;
 function chapterPositions() {
   return chapters.map(chapter => {
     const rect = chapter.getBoundingClientRect();
-    return window.scrollY + rect.top + rect.height / 2 - window.innerHeight / 2;
+    return Math.round(window.scrollY + rect.top + rect.height / 2 - window.innerHeight / 2);
   });
 }
-let storySnap = null;
-function setupStorySnap() {
-  storySnap?.kill();
-  storySnap = null;
-  if (!motion.matches) return;
-  storySnap = ScrollTrigger.create({
-    start: () => { return chapterPositions()[0]; },
-    end: () => { return chapterPositions().at(-1); },
-    invalidateOnRefresh: true,
-    snap: {
-      snapTo: (progress, self) => {
-        const positions = chapterPositions();
-        const range = positions.at(-1) - positions[0];
-        const points = positions.map(position => { return (position - positions[0]) / range; });
-        return ScrollTrigger.snapDirectional(points)(progress, self.direction);
-      },
-      duration: { min: 0.35, max: 0.8 },
-      delay: 0.08,
-      ease: 'power2.inOut',
-      inertia: false,
-    },
+// Returns the chapter to travel to, or null when the gesture should scroll natively.
+function storyTarget(direction) {
+  const positions = chapterPositions();
+  const y = window.scrollY;
+  const reach = window.innerHeight * 0.6;
+  if (y < positions[0] - reach || y > positions.at(-1) + reach) return null;
+  if (direction > 0) {
+    if (y >= positions.at(-1) - ALIGNED) return null;
+    return positions.find(position => { return position > y + ALIGNED; });
+  }
+  if (y <= positions[0] + ALIGNED) return null;
+  return positions.findLast(position => { return position < y - ALIGNED; });
+}
+function travelStory(destination) {
+  storyTween?.kill();
+  storyTween = gsap.to(window, {
+    duration: 0.9,
+    scrollTo: { y: destination, autoKill: false },
+    ease: 'power3.inOut',
+    onComplete: () => { storyTween = null; },
   });
 }
-setupStorySnap();
-motion.addEventListener('change', setupStorySnap);
+function isTraveling() {
+  return storyTween !== null;
+}
+window.addEventListener('wheel', event => {
+  if (!motion.matches || event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+  const now = performance.now();
+  const continuing = now - lastWheel < 200;
+  lastWheel = now;
+  // Swallow the rest of a gesture (trackpad inertia) that already moved one chapter.
+  if (isTraveling() || (continuing && gestureHeld)) {
+    event.preventDefault();
+    return;
+  }
+  gestureHeld = false;
+  if (Math.abs(event.deltaY) < 4) return;
+  const destination = storyTarget(Math.sign(event.deltaY));
+  if (destination == null) return;
+  event.preventDefault();
+  gestureHeld = true;
+  travelStory(destination);
+}, { passive: false });
+window.addEventListener('keydown', event => {
+  if (!motion.matches || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
+  const down = ['ArrowDown', 'PageDown'].includes(event.key) || (event.key === ' ' && !event.shiftKey);
+  const up = ['ArrowUp', 'PageUp'].includes(event.key) || (event.key === ' ' && event.shiftKey);
+  if (!down && !up) return;
+  if (isTraveling()) { event.preventDefault(); return; }
+  const destination = storyTarget(down ? 1 : -1);
+  if (destination == null) return;
+  event.preventDefault();
+  travelStory(destination);
+});
+let touchStart = null;
+window.addEventListener('touchstart', event => {
+  touchStart = motion.matches && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, used: false } : null;
+}, { passive: true });
+window.addEventListener('touchmove', event => {
+  if (!touchStart) return;
+  if (isTraveling() || touchStart.used) { event.preventDefault(); return; }
+  const dx = event.touches[0].clientX - touchStart.x;
+  const dy = event.touches[0].clientY - touchStart.y;
+  if (dy === 0 || Math.abs(dy) < Math.abs(dx)) return;
+  // Claim the touch from its first move, or the browser starts a native scroll we can no longer cancel.
+  const destination = storyTarget(dy < 0 ? 1 : -1);
+  if (destination == null) { touchStart = null; return; }
+  event.preventDefault();
+  if (Math.abs(dy) < 12) return;
+  touchStart.used = true;
+  travelStory(destination);
+}, { passive: false });
+window.addEventListener('touchend', () => { touchStart = null; }, { passive: true });
 
-// ScrollTrigger snap disables native smooth scrolling, so in-page links animate here.
+// In-page links animate with GSAP so they never fight the chapter travel.
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
     const target = document.querySelector(link.getAttribute('href'));

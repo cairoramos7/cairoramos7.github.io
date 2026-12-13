@@ -107,7 +107,8 @@
 .morph-label{display:none;position:absolute;left:0;right:0;bottom:2%;text-align:center;color:var(--muted);font:10px/1.4 'Space Mono',monospace;letter-spacing:.12em;pointer-events:none}.has-morph .morph-label{display:block}
 @media(max-width:560px){.morph-label{font-size:8px}}
 .hero-stage:not(.has-morph) .morph-canvas{display:none}
-/* Story chapters snap via GSAP ScrollTrigger (see main.js). */
+/* Story chapters are paged by main.js; GSAP owns smooth scrolling. */
+html { scroll-behavior: auto; }
 .systems-intro, .story-step { min-height: 100svh; }
 .story-step { opacity: .68; }
 .story-step.is-active { opacity: 1; }
